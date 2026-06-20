@@ -1,0 +1,76 @@
+# Seed queries for continuous catalog crawling (public sources only).
+# The daemon rotates through these indefinitely.
+
+categories:
+  - LDO
+  - Buck converter
+  - Boost converter
+  - Charge pump
+  - ADC
+  - DAC
+  - Comparator
+  - OpAmp
+  - Instrumentation amplifier
+  - PLL
+  - Clock generator
+  - Timer
+  - PWM controller
+  - Level translator
+  - Logic gate
+  - GPIO expander
+  - LCD controller
+  - OLED driver
+  - LED driver
+  - USB PHY
+  - Ethernet PHY
+  - CAN transceiver
+  - RS485
+  - RS232
+  - PMIC
+  - Battery charger
+  - Audio codec
+  - AFE
+  - RF front end
+  - Touch controller
+  - Motor driver
+  - Voltage reference
+  - Current sense
+
+popular_parts:
+  - LM358
+  - LM741
+  - TL494
+  - LM1117
+  - TPS7A47
+  - TPS5430
+  - TPS62130
+  - ADS1115
+  - ADS1256
+  - SN74LVC1T45
+  - SN74HC595
+  - MAX232
+  - MCP4725
+  - INA219
+  - DRV8825
+  - TPA3116
+  - ESP32
+  - STM32F103
+  - NE555
+  - CD4017
+  - RS8522
+  - RT9193
+  - RT9013
+  - RT5738
+
+prefixes:
+  - TPS
+  - TLV
+  - SN74
+  - ADS
+  - DAC
+  - LM
+  - OP
+  - MAX
+  - LTC
+  - RT
+  - RS

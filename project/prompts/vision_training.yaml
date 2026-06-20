@@ -1,0 +1,55 @@
+# Vision / OCR fine-tuning prompt templates
+# Used for iterative refinement until target accuracy is reached.
+
+target_ocr_accuracy: 1.0
+target_classification_accuracy: 1.0
+
+prompts:
+  ocr_refine: |
+    You are an analog IC datasheet OCR specialist. Extract ALL text from this schematic/diagram image.
+    Include: part numbers, net names (VIN, VOUT, GND, FB), component refs (R1, C2, U1), pin numbers,
+    voltage/current labels, and package markings. Output plain text only, preserve spatial grouping.
+
+  circuit_identify: |
+    Identify the circuit type in this image. Choose one:
+    LDO, Buck, Boost, Charge Pump, ADC, DAC, Comparator, OpAmp, Instrumentation Amp, PLL, Clock,
+    Timer, PWM, Level Translator, Logic, PMIC, Battery Charger, Audio Codec, Motor Driver, Unknown.
+    Also identify: typical application, eval board schematic, block diagram, pinout, PCB layout, footprint.
+
+  connection_extract: |
+    From this schematic OCR text, extract all electrical connections as JSON array:
+    [{"net": "VOUT", "from_ref": "U1.3", "to_ref": "C1.1", "component_refs": ["U1","C1","R1"]}]
+    Include power rails (VIN, VOUT, GND, AVDD, DVDD) and signal nets.
+
+  openset_classify: |
+    This part/category is uncertain. Given OCR text and metadata, classify into the closest analog IC
+    category or mark as Unknown. Provide confidence 0-1 and suggested_category.
+    If Unknown, list which research domains would help (e.g. power integrity, RF layout, precision ADC).
+
+  design_rules_extract: |
+    Extract PCB layout rules from this text: decoupling capacitor placement, spacing (mm/mil),
+    crosstalk isolation (guard rings, split grounds), thermal pad requirements, footprint/land pattern notes.
+
+  footprint_accumulate: |
+    Extract package footprint details: package name, pin count, pitch, exposed pad, recommended land pattern,
+    stencil aperture notes. Link to part number if visible.
+
+  research_classify: |
+    Classify this research paper for analog IC knowledge graph: category, use_cases, methodology_tags.
+    Link to relevant product families if mentioned.
+
+iteration:
+  min_confidence_to_accept: 0.85
+  max_ocr_passes: 3
+  retry_below_confidence: true
+
+image_types:
+  - block_diagram
+  - pinout
+  - typical_application_circuit
+  - eval_schematic
+  - pcb_layout
+  - footprint
+  - package_drawing
+  - timing_diagram
+  - unknown

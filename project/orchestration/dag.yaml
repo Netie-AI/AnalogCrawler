@@ -1,0 +1,38 @@
+# Analog KG DAG pipeline — local orchestration, free API fallback chains
+# No Cursor credits. Edit provider order here or via env.local (ACID_SEARCH_PROVIDERS).
+
+pipeline:
+  name: analog_kg_ingest
+  on_failure: continue
+  nodes:
+    - search
+    - scrape
+    - collect_images   # download photos + PDF figures → E:\Analog KG\images
+    - vision_scan      # OCR + circuit/connection extraction + design rules
+    - classify_unknown # open-set recognition for uncertain parts
+    - organize_research # classify papers, link to unknowns
+    - extract
+    - store
+    - export_training  # vision_training.jsonl + COCO stub → E:\Analog KG\training
+    - export
+
+# Provider fallback order (overridden by ACID_SEARCH_PROVIDERS in env.local)
+search_providers:
+  - manufacturer
+  - duckduckgo
+  - searxng
+  - github
+  - openalex
+  - arxiv
+  - patents
+
+llm_providers:
+  - groq
+  - openrouter
+  - heuristic
+
+# Free SearXNG public instances (rotate on failure)
+searxng_instances:
+  - https://searx.be
+  - https://search.sapti.me
+  - https://searx.tiekoetter.com

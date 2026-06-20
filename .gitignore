@@ -1,0 +1,42 @@
+# Secrets — never commit
+env.local
+.env
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime data & exports
+data/
+*.log
+
+# Surveillance runtime state
+surveillance/state/
+surveillance/uploads/
+
+# Probe / debug scratch
+test_*_output.txt
+scripts/*_probe.txt
+scripts/*_ajax.txt
+scripts/probe_output.txt
+scripts/ti*.txt
+scripts/runic*.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Playwright
+.playwright/

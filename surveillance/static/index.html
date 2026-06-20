@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crawler Surveillance · localhost:2026</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse"></span>
+      <h1>Crawler Surveillance</h1>
+      <span class="port">localhost:2026</span>
+    </div>
+    <div class="topbar-meta">
+      <span id="server-time">—</span>
+      <label class="refresh-toggle">
+        <input type="checkbox" id="auto-refresh" checked /> Live 5s
+      </label>
+      <button id="btn-refresh" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h2 class="hero-title">Big Picture</h2>
+      <p class="hero-sub">Combined knowledge build progress</p>
+      <div class="mega-progress">
+        <div class="mega-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="ring-combined" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="ring-label">
+            <span id="combined-pct">0</span><small>%</small>
+          </div>
+        </div>
+        <div class="mega-stats">
+          <div class="mega-stat digital-accent">
+            <span class="lbl">Digital</span>
+            <span class="val" id="bp-digital-pct">0%</span>
+            <span class="sub" id="bp-digital-done">0 units</span>
+            <canvas class="sparkline" id="spark-digital" width="140" height="28"></canvas>
+          </div>
+          <div class="mega-stat analog-accent">
+            <span class="lbl">Analog</span>
+            <span class="val" id="bp-analog-pct">0%</span>
+            <span class="sub" id="bp-analog-done">0 units</span>
+            <canvas class="sparkline" id="spark-analog" width="140" height="28"></canvas>
+          </div>
+          <div class="mega-stat">
+            <span class="lbl">Total built</span>
+            <span class="val" id="bp-total">0</span>
+            <span class="sub">blocks & records</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <canvas id="scene-canvas" width="520" height="200"></canvas>
+      <div class="infinity-wrap" id="infinity-wrap">
+        <div class="infinity-scene" id="infinity-scene"></div>
+      </div>
+      <p class="stage-caption" id="stage-caption">Stick figures building the knowledge graph…</p>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <div class="timeline-head">
+      <h3>Precise timeline</h3>
+      <span class="timeline-hint">ingest · task · vision · research · export</span>
+    </div>
+    <div class="timeline-track" id="timeline-track"></div>
+  </section>
+
+  <main class="grid">
+    <section class="panel digital" id="panel-digital">
+      <div class="panel-head">
+        <div>
+          <h2>Digital Crawler</h2>
+          <p class="subtitle">RTL → tapeout · EDA · vision/OCR · papers</p>
+          <p class="overlay-msg" id="digital-overlay-msg"></p>
+        </div>
+        <span class="badge" id="digital-status">—</span>
+      </div>
+      <div class="mini-scene"><canvas id="digital-mini" width="280" height="60"></canvas></div>
+      <div class="stats" id="digital-stats"></div>
+      <div class="chart-row" id="digital-charts"></div>
+      <div class="section-title">Recent layout / schematic images</div>
+      <div class="thumb-strip" id="digital-thumbs"></div>
+      <div class="section-title">Tasks & progress</div>
+      <div class="tasks" id="digital-tasks"></div>
+      <div class="section-title">Category breakdown</div>
+      <div class="bar-chart" id="digital-categories"></div>
+      <div class="section-title">Live log</div>
+      <pre class="log" id="digital-log"></pre>
+      <div class="upload-box">
+        <div class="section-title">Push update (JSON)</div>
+        <textarea id="digital-upload" placeholder='{"message":"vision batch done","stats":{"images":1040},"tasks":[{"name":"vision","progress":0.85}]}'></textarea>
+        <button class="btn digital-btn" id="btn-upload-digital">Upload → Digital</button>
+      </div>
+    </section>
+
+    <section class="panel analog" id="panel-analog">
+      <div class="panel-head">
+        <div>
+          <h2>Analog Crawler</h2>
+          <p class="subtitle">TI · Run-IC · schematics · DAG · open-set</p>
+          <p class="overlay-msg" id="analog-overlay-msg"></p>
+        </div>
+        <span class="badge" id="analog-status">—</span>
+      </div>
+      <div class="mini-scene"><canvas id="analog-mini" width="280" height="60"></canvas></div>
+      <div class="stats" id="analog-stats"></div>
+      <div class="chart-row" id="analog-charts"></div>
+      <div class="section-title">Recent schematic / diagram images</div>
+      <div class="thumb-strip" id="analog-thumbs"></div>
+      <div class="section-title">DAG pipeline progress</div>
+      <div class="tasks" id="analog-tasks"></div>
+      <div class="section-title">Live log</div>
+      <pre class="log" id="analog-log"></pre>
+      <div class="upload-box">
+        <div class="section-title">Push update (JSON)</div>
+        <textarea id="analog-upload" placeholder='{"message":"TPS7A47 scraped","stats":{"products":120},"tasks":[{"name":"vision_scan","progress":0.6}]}'></textarea>
+        <button class="btn analog-btn" id="btn-upload-analog">Upload → Analog</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>E:/Digital_KG</span><span>·</span><span>E:/Analog KG</span><span>·</span>
+    <a href="/api/status" target="_blank">JSON API</a>
+  </footer>
+
+  <script src="/static/animations.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
